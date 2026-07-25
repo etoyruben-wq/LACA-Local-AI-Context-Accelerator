@@ -1,0 +1,11 @@
+{
+  "project_name": "LACA — Local Agent Context Adapter",
+  "repository_name": "LACA",
+  "package_name": "laca-local-agent-context-adapter",
+  "version": "0.9.0",
+  "author": "Ruben Galstyn / Galstyn Ruben Smbatovych",
+  "license": "PolyForm Noncommercial License 1.0.0",
+  "publication_approved": false,
+  "manual_review_complete": false,
+  "automatic_upload_performed": false
+}

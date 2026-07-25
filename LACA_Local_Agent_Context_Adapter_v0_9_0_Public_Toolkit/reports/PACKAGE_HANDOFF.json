@@ -1,0 +1,19 @@
+{
+  "package": "LACA — Local Agent Context Adapter",
+  "version": "0.9.0",
+  "source_version": "0.8.9.2 GitHub ZIP supplied by Founder",
+  "status": "PASS_LACA_V0_9_0_PUBLIC_TOOLKIT_MERGED_AND_SANITIZED",
+  "root": "/mnt/data/LACA_Local_Agent_Context_Adapter_v0_9_0_Public_Toolkit",
+  "test_count": 29,
+  "tests": "PASS",
+  "benchmark": "PASS",
+  "project_guard_v2": "PASS",
+  "legacy_scan_continue": "PASS",
+  "private_term_path_hash_audit": "PASS",
+  "private_term_matches": 0,
+  "private_path_matches": 0,
+  "private_hash_matches": 0,
+  "publication_approved": false,
+  "manual_review_complete": false,
+  "automatic_upload_performed": false
+}

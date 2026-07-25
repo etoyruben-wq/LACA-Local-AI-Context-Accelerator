@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "result": {
+    "status": "PASS",
+    "failure_count": 0,
+    "failures": []
+  }
+}

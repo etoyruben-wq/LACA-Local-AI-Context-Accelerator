@@ -1,0 +1,20 @@
+[
+  {
+    "record_id": "manual-1",
+    "content": "A bounded parser checks requested length before copying data.",
+    "source_id": "manual",
+    "language": "en",
+    "provenance": {
+      "path": "docs/manual.md"
+    }
+  },
+  {
+    "record_id": "policy-1",
+    "content": "Unresolved contradictory evidence requires review.",
+    "source_id": "policy",
+    "language": "en",
+    "provenance": {
+      "path": "docs/policy.md"
+    }
+  }
+]

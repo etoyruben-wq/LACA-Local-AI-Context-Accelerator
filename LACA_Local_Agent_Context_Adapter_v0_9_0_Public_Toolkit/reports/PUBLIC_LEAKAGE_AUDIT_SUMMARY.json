@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "private_term_matches": 0,
+  "private_path_matches": 0,
+  "private_hash_matches": 0,
+  "finding_count": 0,
+  "note": "Exact term/path/hash audit only. Founder manual conceptual review remains required."
+}

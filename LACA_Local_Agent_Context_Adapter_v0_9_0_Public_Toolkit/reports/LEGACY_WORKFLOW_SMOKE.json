@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scan_returncode": 0,
+  "continue_returncode": 0,
+  "project_map_exists": true,
+  "context_state_exists": true,
+  "scan_stdout": "LACA v0.9.0: indexed 1 files\nOutput: /tmp/tmpa9egremu/HostProject/AI_OUT\nPersistent state: /tmp/tmpa9egremu/HostProject/AI_STATE\n",
+  "continue_stdout": "LACA v0.9.0: continued from saved map\nchecked=1 reused=1 added=0 changed=0 deleted=0\nOutput: /tmp/tmpa9egremu/HostProject/AI_OUT\n"
+}
