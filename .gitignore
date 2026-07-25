@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# LACA generated outputs (temporary)
+AI_OUT/
+AI_STATE/
+RESULT.vmem
+
+# Project-specific
+*.log
+.cache/
+temp/
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archive/backup
+*.zip
+*.tar.gz
+*.bak
+*.backup
