@@ -1,0 +1,50 @@
+# LACA Release History
+
+## v0.9.0 — Evidence Retrieval & Advanced Toolkit
+**Status:** Current Release  
+**Date:** 2026-07-25
+
+### Major Features
+- **Local Evidence Retrieval System** with SQLite + FTS5
+- **Advanced Code Analyzer v2** — Deep dependency analysis
+- **Project Metrics Collector** — LOC, complexity, coverage stats
+- **Smart Task Prioritizer** — Intelligent file priority recommendations
+- **Context Optimizer** — Extractive compression for large codebases
+- **State Merger v2** — Conflict-aware JSON merging
+- **Project Guard v2** — Enhanced architecture validation
+- **Manifest Generator** — SHA256 auditing & changelog
+
+### Governance
+- Eligible-only retrieval with freshness filtering
+- Duplicate amplification guard
+- Conservative contradiction detection
+- Explicit abstention on insufficient evidence
+- Deterministic test vector backend (not a semantic model)
+- Optional reranker policy (disabled by default)
+
+### Quality
+- Public regression tests added
+- Toolkit smoke benchmark included
+- Ukrainian filename corrections
+- Removed project-specific path examples
+
+See [RELEASE_NOTES_v0.9.0.md](RELEASE_NOTES_v0.9.0.md) for full details.
+
+---
+
+## Previous Versions
+
+### v0.8.9 — Task File Priority Fix
+- Task file priority system
+- Host Project Scope Guard
+- Improved context state management
+
+### v0.8.8 — Baseline Release
+- Project memory harness
+- Code graph builder
+- Agent trace & mistake memory
+- Skill Protocol
+
+---
+
+**Want details?** Check `LACA_Local_Agent_Context_Adapter_v0_9_0_Public_Toolkit/` folder.
