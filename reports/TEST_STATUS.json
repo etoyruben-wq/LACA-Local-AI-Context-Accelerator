@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0.dev5",
+  "status": "PASS_WITH_NOT_RUN",
+  "native_windows": {
+    "os": "Microsoft Windows 10.0.19045 x64",
+    "python": "3.14.5 64-bit",
+    "command": "py -3.14 -B scripts\\run_tests.py",
+    "discovered": 93,
+    "passed": 92,
+    "failed": 0,
+    "errors": 0,
+    "not_run": 1,
+    "duration_seconds": 141.606,
+    "resource_warning_as_error": true,
+    "log": "reports/DEV5_TEST_LOG.txt",
+    "log_sha256": "26BB9AE60B497D46604AD5C64ED4D8D4D249F05FB49DE9922BBC73D50E3C6EA2"
+  },
+  "not_run": [
+    {
+      "scenario": "Windows long Unicode path over 260 characters",
+      "reason": "LongPathsEnabled=0; actual test skipped after WinError 3"
+    }
+  ],
+  "migration": {
+    "status": "PASS",
+    "report": "reports/DEV5_MIGRATION_STATUS.json",
+    "log": "reports/DEV5_MIGRATION_LOG.txt",
+    "log_sha256": "D43D1E189080A3FEE6AEE1AFE8D02F0D3156FAB4855F1AC0CBBB673B7C630B24"
+  },
+  "publication_approved": false
+}

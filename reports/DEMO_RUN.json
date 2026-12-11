@@ -1,0 +1,44 @@
+{
+  "benchmark": {
+    "measured_average_saving_percent": 93.36,
+    "method": "repeated-task context-size comparison using laca.reference_token_count",
+    "runs": [
+      {
+        "baseline_tokens": 1646,
+        "correctness_guard": true,
+        "mandatory_omitted": [],
+        "resume_tokens": 109,
+        "saving_percent": 93.38,
+        "task": "resume subtraction implementation"
+      },
+      {
+        "baseline_tokens": 1646,
+        "correctness_guard": true,
+        "mandatory_omitted": [],
+        "resume_tokens": 109,
+        "saving_percent": 93.38,
+        "task": "verify calculator requirements"
+      },
+      {
+        "baseline_tokens": 1647,
+        "correctness_guard": true,
+        "mandatory_omitted": [],
+        "resume_tokens": 110,
+        "saving_percent": 93.32,
+        "task": "prepare next exact action"
+      }
+    ],
+    "status": "PASS",
+    "target_met": true,
+    "target_percent": 35.0,
+    "tokenizer_boundary": "deterministic reference tokenizer; not an OpenAI/model billing tokenizer"
+  },
+  "commit_status": "COMMITTED",
+  "committed_file_sha256": "840012ec066e46c565dafc36d2e36822f76a624dc3cc8a274ac95e62f62103e4",
+  "project_id": "demo-calculator",
+  "registry_count": 1,
+  "spec_revision": 1,
+  "status": "PASS",
+  "validation_status": "PASS",
+  "verification_status": "PASS"
+}

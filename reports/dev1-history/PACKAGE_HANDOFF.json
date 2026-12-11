@@ -1,0 +1,33 @@
+{
+  "package": "LACA — Local Agent Context Adapter",
+  "version": "1.0.0.dev1",
+  "status": "PASS_LACA_V1_0_DEV1_CANDIDATE_NOT_FINAL",
+  "baseline_version": "0.9.0",
+  "input_archive": "LACA-1.0.0-dev.zip",
+  "input_archive_sha256": "47A26467E828F0E26FECE2C1EA5DBBCC9477CDC620035AA901303AC48F44BF42",
+  "input_archive_preserved": true,
+  "test_count": 70,
+  "tests": "PASS_WITH_RESOURCEWARNING_AS_ERROR",
+  "workspace_layer": "PASS_PROJECT_REGISTRY_SPECS_FEATURES_SKILLS_ARTIFACTS_CHANGES_CARDS_CONTEXT",
+  "transaction_protocol": "PASS_PROPOSE_VALIDATE_COMMIT_STALE_BASE_AND_ROLL_FORWARD_RECOVERY",
+  "benchmark": {
+    "status": "PASS_REFERENCE_TOKENIZER",
+    "average_saving_percent": 93.36,
+    "target_percent": 35.0,
+    "target_met": true,
+    "provider_billing_tokens_measured": false
+  },
+  "legacy_state_compatibility": "ADDITIVE_AI_STATE_WORKSPACE; EXISTING_0_9_AND_1_0_DEV_FORMATS_NOT_REWRITTEN",
+  "publication_approved": false,
+  "manual_review_complete": false,
+  "automatic_upload_performed": false,
+  "public_leakage_audit": "PASS_AUTOMATED_DENYLIST; MANUAL_REVIEW_STILL_REQUIRED",
+  "final_1_0_claim": false,
+  "known_boundaries": [
+    "No OS security boundary",
+    "Workspace actor strings are attribution claims, not authenticated identities",
+    "Multi-file commits are journal-recoverable, not filesystem-wide atomic",
+    "External writes are detected after the fact",
+    "Reference tokenizer is not a provider/model billing tokenizer"
+  ]
+}

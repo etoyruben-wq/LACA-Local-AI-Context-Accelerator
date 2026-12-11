@@ -1,224 +1,199 @@
-# LACA — Local AI Context Accelerator
+# LACA 1.0 development — Local Agent Context Adapter
 
-**Version:** 1.0.0-dev10 (Dynamic Perimeter)
-**Status:** Active Development  
-**License:** PolyForm Noncommercial License 1.0.0
+**Version:** 1.0.0.dev5 development candidate (based on the unchanged dev4 handoff)  
+**Author:** Ruben Galstyn / Galstyn Ruben Smbatovych
 
-A local-first context compression and evidence retrieval toolkit for AI coding agents.
+LACA is an agent-independent, local-first project memory and evidence toolkit for AI coding agents.
 
-## 🎯 What is LACA?
+Dev5 adds declared-output fingerprints, a file→producer→consumer verification graph, cycle-safe selective reverify with causal chains, and explicit separation between reported results and observed executions. It also adds a durable task/operation continuation ledger: task state, operation state and session visibility remain separate; owner/spec revision/lease races are serialized across processes; repeated `continue` cannot create a second execution record. Commit recovery now validates a hash-bound journal before replay and preserves corrupt journals for forensics. See [`AI/RECOVERY_DEV5_UA.md`](AI/RECOVERY_DEV5_UA.md).
 
-LACA is a project memory harness that helps AI agents understand and work with codebases more effectively. It:
+The dev.1 workspace layer adds an isolated registry for many projects, stable project passports, immutable specification revisions, feature/skill/artifact continuity, generated `START_HERE.md` and `NEXT.md` cards, project/session context delivery tracking, dependency-aware stale verification, and journaled `propose → validate → commit` with stale-base rejection and crash recovery. Start with `py AI\run.py workspace init`; see [`AI/WORKSPACE_1_0.md`](AI/WORKSPACE_1_0.md), [`AI/VALIDATE_COMMIT.md`](AI/VALIDATE_COMMIT.md), and the [workspace demo](examples/workspace_demo/README.md).
 
-- **Maps your project** → Creates a persistent project structure map
-- **Remembers tasks** → Reads and tracks task files (TASK.md / ТЗ_UA.md)
-- **Understands code** → Builds a code graph (functions, classes, imports, calls)
-- **Tracks progress** → Records agent actions and mistakes
-- **Retrieves evidence** → Local SQLite evidence store with FTS5 search
-- **Generates context** → Creates optimized context for AI agents
-- **Analyzes metrics** → Code complexity, LOC, dependencies
-- **Validates state** → Project Guard v2, conflict detection, deduplication
+This remains a development candidate, not a final 1.0 release. The included reference-token benchmark is reproducible but is not a provider/model billing-token claim.
 
-## 🆕 What's New in v1.0.0-dev10
+The 1.0 development build adds verifiable knowledge checkpoints, stable file anchors, change deltas, budgeted agent resume, a read-only V-PACK state projection, exact on-demand Ghost records, environment/tool provenance, and a hash-chained Scar ledger for negative experience. Recent audit hardening adds an operator-pinned Policy Root, per-agent credentials, self-approval rejection, authenticated task creation, expiring leases without caller-controlled time, automatic Scar checks during `state verify`, and bounded Ghost paging. See [`AI/KNOWLEDGE_STATE.md`](AI/KNOWLEDGE_STATE.md) for setup, commands, integration boundaries, and current limits.
 
-- **Dynamic context TTL** — `ssd-context-v1` expires stale context and rejects stale agent operations.
-- **Strict execution state** — `ssd signal-done` rejects contracts outside `EXECUTING`; `ssd abort` remains available for recovery states.
-- **Real chat patch vectors** — Markdown fences, Windows paths, spacing, and deterministic patch parse errors are covered.
-- **Cross-platform LF parity** — Canonical context bytes use ASCII-safe sorted LF content.
-- **Micro-skill TTL** — Skills age into `STALE` after 30 days and reactivate after 3 sessions.
-- Download the complete development build: [LACA-1.0.0-dev10.zip](LACA-1.0.0-dev10.zip)
+LACA 1.0-dev exposes the complete file map from the latest checkpoint plus indexed changes observed by full checkpoints and metadata-triggered fast scans in 24-hour, weekly, monthly, and yearly windows. Resume no longer hashes the full tree; `continue` reuses unchanged file hashes and records detected changes. A full-hash reconciliation runs at most weekly, and `state deep-scan` remains available on demand. Fast scans can miss edits that preserve both file size and modification time, so use deep-scan when integrity must be confirmed. See [`AI/EVENT_MAPS.md`](AI/EVENT_MAPS.md) for the boundaries.
 
-## Previous release: v0.9.0
+It gives agents a persistent project map, task file, code graph, action points, result history, Agent Trace Stamp, mistake memory, Skill Protocol, local evidence retrieval, retrieval governance, project analysis, task prioritization, context optimization, state merging, release guards, and changelog generation.
 
-### Local Evidence Retrieval System
-- **SQLite Evidence Store** — Local, deterministic knowledge base
-- **Exact ID & Phrase Lookup** — Precise retrieval without semantic models
-- **FTS5 Lexical Search** — Full-text search with bounded fallback
-- **Reciprocal Rank Fusion** — Smart result ranking from multiple sources
-- **Duplicate Guard** — Cross-channel amplification detection
-- **Freshness Filtering** — Lifecycle & staleness awareness
-- **Contradiction Detection** — Identifies conflicting evidence
-- **Smart Abstention** — Refuses stale/insufficient/contradictory data
+This public release remains neutral and standalone. It does not include private project-specific architecture, private hardware logic, private datasets, private accelerators, or private project rules.
 
-### Advanced Tools
-- **Code Analyzer v2** — Deep dependency analysis
-- **Metrics Collector** — Project statistics (LOC, complexity, coverage)
-- **Task Prioritizer** — Smart file priority recommendations
-- **Context Optimizer** — Extractive compression for large codebases
-- **State Merger** — Conflict-aware JSON state merging with reports
-- **Project Guard v2** — Enhanced architecture validation
-- **Manifest Generator** — SHA256 tracking for auditing
-- **Toolkit Benchmark** — Performance profiling
+## What LACA v0.9.0 adds
 
-## 🚀 Quick Start
+- Local SQLite evidence store.
+- Exact ID and exact phrase lookup.
+- SQLite FTS5 lexical retrieval with bounded fallback.
+- Optional local embedding backend protocol.
+- Deterministic vector plumbing backend, explicitly not a semantic model.
+- Eligible-only reciprocal-rank fusion.
+- Cross-channel duplicate amplification guard.
+- Freshness and lifecycle filtering.
+- Deduplication governance.
+- Conservative contradiction detection.
+- Explicit abstention when evidence is stale, contradictory, unavailable, or insufficient.
+- Generic typed evidence graph.
+- Retrieval health status.
+- Advanced Python code analyzer.
+- Project metrics collector.
+- Smart task prioritizer.
+- Extractive context optimizer.
+- JSON state merger with conflict reports.
+- Project Guard v2.
+- SHA256 manifests and changelog generation.
+- Public-tree denylist audit.
 
-### 1. Copy AI folder to your project
-```bash
-your-project/
-├── AI/          # ← Copy LACA here
-├── src/
-├── README.md
-└── ...
+## Existing project-memory features
+
+- Persistent project map in `AI_STATE/project_map.json`.
+- User task file from `AI/TASK.md` or `AI/ТЗ_UA.md`.
+- Compact context in `AI_OUT/context_state.vmem`.
+- Action points in `AI_OUT/action_points.tsv`.
+- Code graph for functions, classes, methods, imports, calls, and inheritance.
+- Agent Trace Stamp and mistake memory.
+- Skill Protocol for generic agents, Codex, Antigravity, and Cursor.
+- Host Project Scope Guard.
+- Empty-task detection and explicit task-source priority.
+
+## Quick start
+
+Copy the `AI` folder into the root of a project:
+
+```text
+MyProject/
+  AI/
+  src/
+  README.md
 ```
 
-### 2. First command
-```bash
+First run:
+
+```bat
 py AI\run.py scan
 ```
 
-### 3. Continue from saved state
-```bash
+Continue:
+
+```bat
 py AI\run.py continue
 ```
 
-## 📋 Core Commands
+Code graph:
 
-| Command | Purpose |
-|---------|---------|
-| `py AI\run.py scan` | Initial project scan |
-| `py AI\run.py continue` | Continue from saved state |
-| `py AI\run.py graph` | Build/update code graph |
-| `py AI\run.py status` | Show current status |
-| `py AI\run.py analyze-code .` | Advanced code analysis |
-| `py AI\run.py metrics .` | Generate project metrics |
-| `py AI\run.py prioritize .` | Task prioritization |
-
-## 📚 Evidence Retrieval Commands
-
-```bash
-# Initialize local evidence database
-py AI\run.py retrieval-init AI_STATE\evidence.db
-
-# Add evidence records from JSON
-py AI\run.py retrieval-add AI_STATE\evidence.db records.json
-
-# Search evidence
-py AI\run.py retrieval-search AI_STATE\evidence.db "search query"
-
-# With deterministic vector plumbing (validation only)
-py AI\run.py retrieval-search AI_STATE\evidence.db "query" --test-vectors
+```bat
+py AI\run.py graph
 ```
 
-## 🛠️ Advanced Tools
+Status:
 
-```bash
-# Code analysis
+```bat
+py AI\run.py status
+```
+
+Workspace continuation:
+
+```bat
+py AI\run.py workspace init
+py AI\run.py workspace status
+py AI\run.py workspace context --session-id agent-1 --budget-tokens 1200
+```
+
+## Local evidence retrieval
+
+Create the local database:
+
+```bat
+py AI\run.py retrieval-init AI_STATE\evidence.db
+```
+
+Add records from JSON:
+
+```bat
+py AI\run.py retrieval-add AI_STATE\evidence.db records.json
+```
+
+Search:
+
+```bat
+py AI\run.py retrieval-search AI_STATE\evidence.db "bounded parser"
+```
+
+The optional deterministic vector backend validates plumbing only:
+
+```bat
+py AI\run.py retrieval-add AI_STATE\evidence.db records.json --test-vectors
+py AI\run.py retrieval-search AI_STATE\evidence.db "bounded parser" --test-vectors
+```
+
+It is not a semantic embedding model and must not be presented as one.
+
+## Project tools
+
+```bat
 py AI\run.py analyze-code .
-
-# Project metrics
 py AI\run.py metrics .
-
-# Task prioritization
 py AI\run.py prioritize .
-
-# Context optimization
 py AI\run.py optimize-context notes.txt --max-chars 4000
-
-# State merging
 py AI\run.py merge-state base.json branch_a.json branch_b.json
-
-# Project validation
 py AI\run.py guard-v2 .
-
-# Manifest generation
 py AI\run.py manifest . --output AI_OUT\manifest.json
-
-# Changelog generation
 py AI\run.py changelog old_manifest.json new_manifest.json
-
-# Benchmark
 py AI\run.py toolkit-benchmark
 ```
 
-## 📁 Generated Outputs
+## Main generated outputs
 
-### Transient Context
-```
-AI_OUT/
-├── context_state.vmem          # Compressed context
-├── action_points.tsv           # Next steps
-├── context_report.md           # Analysis report
-├── code_graph.json             # Code structure
-├── graph.html                  # Visual code graph
-├── manifest.json               # SHA256 audit trail
-└── mistake_report.md           # Known issues
-```
-
-### Persistent State
-```
-AI_STATE/
-├── project_map.json            # Project structure map
-├── change_log.jsonl            # All changes
-├── result_history.jsonl        # Previous results
-├── agent_trace.jsonl           # Agent actions
-├── mistake_memory.jsonl        # Learned mistakes
-└── evidence.db                 # SQLite evidence store
+```text
+AI_OUT/context_state.vmem
+AI_OUT/action_points.tsv
+AI_OUT/context_report.md
+AI_OUT/current_task.md
+AI_OUT/code_graph.json
+AI_OUT/graph_report.md
+AI_OUT/graph.html
+AI_OUT/last_transformer_stamp.md
+AI_OUT/mistake_report.md
+AI_OUT/skill_protocol_context.md
 ```
 
-## 🏗️ Architecture
+Persistent state:
 
-```
-LACA = project_map + task + code_graph + agent_trace 
-     + mistake_memory + skill_protocol + evidence_retrieval
-     + code_analyzer + metrics + prioritizer + guard_v2
-```
-
-## 🛡️ Governance Principles
-
-```
-retrieved ≠ eligible ≠ trusted
+```text
+AI_STATE/project_map.json
+AI_STATE/change_log.jsonl
+AI_STATE/result_history.jsonl
+AI_STATE/agent_trace.jsonl
+AI_STATE/mistake_memory.jsonl
+AI_STATE/evidence.db
 ```
 
-- ✅ Evidence must pass eligibility checks
-- ✅ Duplicate retrieval paths don't create independent evidence
-- ✅ Stale/expired/deleted records are excluded
-- ✅ Contradictions remain visible
-- ✅ LACA abstains when evidence is insufficient
-- ✅ Vector backends are optional and don't auto-download
-- ✅ No network access, telemetry, or automatic model downloads
+## Governance principles
 
-## 📚 Documentation
+```text
+retrieved != eligible != trusted
+```
 
-- **[INSTALL.md](INSTALL.md)** — Installation & setup
-- **[AGENTS.md](docs/AGENTS.md)** — AI agent integration
-- **[RELEASE_NOTES_v0.9.0.md](RELEASE_NOTES_v0.9.0.md)** — Latest features
-- **[PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)** — Project layout
-- **[docs/](docs/)** — Additional documentation
+- Eligibility is checked before fusion.
+- Duplicate retrieval paths do not create independent evidence.
+- Stale, expired, deleted, and superseded records are excluded.
+- Unresolved contradictions remain visible.
+- LACA abstains when no eligible evidence remains.
+- Vector and reranker backends are optional.
+- Network access, telemetry, model downloads, and reranking are not automatic.
 
-## 🔑 Key Features
+## Public scope
 
-✅ **Local-First** — All processing happens locally  
-✅ **Evidence-Based** — Transparent retrieval with provenance  
-✅ **Project-Aware** — Excludes LACA folders from project context  
-✅ **Multi-Language** — English & Ukrainian support  
-✅ **Extensible** — Skill Protocol for custom agent behaviors  
-✅ **Deterministic** — Reproducible results, no randomness  
-✅ **Persistent** — Maintains project memory across sessions  
-✅ **Transparent** — All outputs are human-readable JSON/Markdown  
+This release intentionally excludes private project-specific architecture, private binary memory formats, private formulas, private source paths, private hashes, private datasets, and hardware integration.
 
-## 🛠️ System Requirements
+## License
 
-- **Python 3.8+**
-- **Windows / Linux / macOS**
-- **SQLite3** (built-in)
-- **Tree-sitter** (optional, for advanced analysis)
+Licensed under the PolyForm Noncommercial License 1.0.0. Commercial use requires separate written permission from the author.
 
-## 📜 License
+## Development 1.0.0.dev2
+Project, task and step notes; scoped skill selection and shared skill references. [Usage](docs/FOCUS_UA.md).
 
-Licensed under the **PolyForm Noncommercial License 1.0.0**
+## 1.0.0.dev3
+Per-chat focus, activity roster, dependency checks, scoped note replacement and advisory skill actions. See docs/FOCUS_UA.md in the package.
 
-- ✅ Free for research and non-commercial use
-- ✅ Modify and distribute for non-commercial purposes
-- ❌ Commercial use requires written permission
-
-See [LICENSE](LICENSE) for full terms.
-
-## 👤 Author
-
-**Ruben Galstyn** (etoyruben-wq)
-
----
-
-**Questions?** Check the [docs/](docs/) folder or review the release notes.
-
-**Ready to use?** Start with [INSTALL.md](INSTALL.md)
+## 1.0.0.dev4 — Story continuity
+Timed shot cards, reference images, editorial review queue and optional ffprobe duration checks. See docs/STORY_UA.md.

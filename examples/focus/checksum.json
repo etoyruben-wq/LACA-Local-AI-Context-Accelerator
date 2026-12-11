@@ -1,0 +1,1 @@
+{"skill_id":"checksum","version":"1","instructions":"Compute the SHA-256 of the candidate artifact and compare it with the approved manifest before reporting a match."}

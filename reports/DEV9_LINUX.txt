@@ -1,0 +1,11 @@
+....................sss.....compile error E42
+compile error E42
+............................................................BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+.....................
+----------------------------------------------------------------------
+Ran 109 tests in 14.150s
+
+OK (skipped=3)

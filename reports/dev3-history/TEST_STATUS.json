@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0.dev3",
+  "linux_tests": 78,
+  "cli_session_routing": "PASS",
+  "windows": "NOT_RUN",
+  "publication_approved": false
+}

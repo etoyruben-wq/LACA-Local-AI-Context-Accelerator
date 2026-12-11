@@ -1,0 +1,7 @@
+<<<LACA_PATCH_BEGIN contract= >>>
+--- a/staging/contract-c-7f3a/src/uart_decoder.py
++++ b/staging/contract-c-7f3a/src/uart_decoder.py
+@@ -1,2 +1,2 @@
+ def decode_byte(v):
+-    return v
++    return (v * 2) + 1

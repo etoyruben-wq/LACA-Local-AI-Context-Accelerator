@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "method": "repeated-task context-size comparison using laca.reference_token_count",
+  "tokenizer_boundary": "deterministic reference tokenizer; not an OpenAI/model billing tokenizer",
+  "target_percent": 35.0,
+  "measured_average_saving_percent": 93.36,
+  "target_met": true,
+  "correctness_guard": "PASS_NO_MANDATORY_CONTENT_OMITTED",
+  "runs": [
+    {"task": "resume subtraction implementation", "baseline_tokens": 1646, "resume_tokens": 109, "saving_percent": 93.38},
+    {"task": "verify calculator requirements", "baseline_tokens": 1646, "resume_tokens": 109, "saving_percent": 93.38},
+    {"task": "prepare next exact action", "baseline_tokens": 1647, "resume_tokens": 110, "saving_percent": 93.32}
+  ],
+  "reproduce": "py -3.14 -B examples/workspace_demo/run_demo.py --output reports/DEMO_RUN.json"
+}

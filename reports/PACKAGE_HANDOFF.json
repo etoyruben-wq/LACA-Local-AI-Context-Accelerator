@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0.dev5",
+  "candidate": true,
+  "publication_approved": false,
+  "input_handoff": {
+    "file": "LACA_DEV5_CODEX_WINDOWS_HANDOFF.zip",
+    "sha256": "7151913AFA72CCF3A35AB1A046A278011339491744E00867D60D7F037C066C06"
+  },
+  "input_dev4": {
+    "file": "LACA-1.0.0-dev4.zip",
+    "sha256": "C7FA3D32080EBC387FF56D16EAD2B93732DB633B371FD5D4A677FB3A4F303579",
+    "modified": false
+  },
+  "verification": {
+    "native_windows_tests": "92 PASS, 1 NOT_RUN, 0 FAIL/ERROR",
+    "migration": "PASS",
+    "long_path": "NOT_RUN: host LongPathsEnabled=0",
+    "logs": ["reports/DEV5_TEST_LOG.txt", "reports/DEV5_MIGRATION_LOG.txt"]
+  },
+  "boundaries": [
+    "Development candidate only; no final release or publication approval.",
+    "Direct external writes can bypass the LACA journal and must be observed/revalidated.",
+    "Session identifiers are visibility metadata, not authentication credentials.",
+    "A corrupt or incomplete legacy journal cannot authorize replay."
+  ]
+}

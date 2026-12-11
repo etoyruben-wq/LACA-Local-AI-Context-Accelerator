@@ -1,0 +1,6 @@
+{
+  "schema":1,"episode":"station-01",
+  "references":{"marta":{"description":"Марта: коротке темне волосся, зелений плащ, шрам над лівою бровою.","image":"media/marta.png"},"platform":{"description":"Нічний перон, синій годинник над лавою.","image":"media/platform.png"}},
+  "beats":[{"id":"voice-01","start_ms":0,"end_ms":5000,"text":"Марта озирнулася на годинник.","audio":"media/voice-01.wav"}],
+  "shots":[{"id":"wide","beat":"voice-01","start_ms":0,"end_ms":2500,"visual":"Перон і годинник у полі зору Марти.","refs":["platform"],"clip":"media/wide.mp4"},{"id":"close","beat":"voice-01","start_ms":2500,"end_ms":5000,"visual":"Марта дивиться вгору; шрам над лівою бровою.","refs":["marta","platform"],"clip":"media/close.mp4"}]
+}

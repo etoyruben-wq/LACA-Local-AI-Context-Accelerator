@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0.dev2",
+  "input_archive_sha256": "e401f0d4674d665d26d22b576a6b71e7277ccbe4998293295e37e1b58b342bd5",
+  "baseline_tests": 70,
+  "linux_tests_passed": 73,
+  "windows_dev2": "NOT_RUN",
+  "publication_approved": false,
+  "focus_limitations": "docs/FOCUS_UA.md",
+  "benchmark_dev2": "NOT_RUN"
+}

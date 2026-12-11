@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laca-local-agent-context-adapter"
+version = "1.0.0.dev10"
+description = "Local-first, verifiable knowledge-state and context recovery toolkit for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Ruben Galstyn"}]
+license = {text = "PolyForm-Noncommercial-1.0.0"}
+dependencies = []
+
+[project.scripts]
+laca = "laca.cli:main"
+laca-board = "laca.board:main"
+
+[tool.setuptools.packages.find]
+where = ["AI/src"]

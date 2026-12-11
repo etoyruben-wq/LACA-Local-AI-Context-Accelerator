@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scenarios": {
+    "twenty_projects_no_state_mixing": "PASS",
+    "ambiguous_alias_fails_closed": "PASS",
+    "restart_reuses_stable_passport": "PASS",
+    "immutable_spec_revisions": "PASS",
+    "feature_continuity": "PASS",
+    "manual_card_edit_not_overwritten": "PASS",
+    "external_change_actor_unknown": "PASS",
+    "rename_requires_unique_hash_pair": "PASS",
+    "dependency_change_stales_verification": "PASS",
+    "mandatory_context_pages_without_silent_drop": "PASS",
+    "skill_cannot_raise_authority": "PASS",
+    "concurrent_same_base_conflict": "PASS",
+    "partial_commit_crash_recovery": "PASS",
+    "path_and_scope_escape_rejected": "PASS",
+    "full_demo": "PASS"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0.dev5",
+  "overall_status": "PARTIAL",
+  "environment": {
+    "os": "Microsoft Windows 10.0.19045",
+    "architecture": "X64",
+    "powershell": "5.1.19041.6456",
+    "python": "3.14.5",
+    "long_paths_enabled": 0
+  },
+  "scenarios": [
+    {"id": "outputs-reverse-index", "status": "PASS", "evidence": "test_output_fingerprints_reverse_graph_and_selective_reverify"},
+    {"id": "exit-zero-missing-output", "status": "PASS", "evidence": "test_exit_zero_with_missing_promised_output_is_not_pass"},
+    {"id": "legacy-reported-unknown", "status": "PASS", "evidence": "test_legacy_or_reported_result_is_unknown_not_pass"},
+    {"id": "kill-before-between-after", "status": "PASS", "evidence": "test_real_child_kill_points_resume_without_duplicate_effects"},
+    {"id": "lost-response-three-decisions", "status": "PASS", "evidence": "test_continue_decisions_are_idempotent_and_session_is_not_a_credential"},
+    {"id": "two-process-revision-intents", "status": "PASS", "evidence": "test_two_processes_preserve_competing_revision_intents"},
+    {"id": "two-process-one-target", "status": "PASS", "evidence": "test_two_process_commits_have_one_winner_and_preserve_refusal"},
+    {"id": "unicode-and-spaces", "status": "PASS", "evidence": "two-process target Unicode space/Звіт.JSON and one target.txt"},
+    {"id": "windows-path-case", "status": "PASS", "evidence": "test_windows_path_case_is_canonicalized"},
+    {"id": "windows-long-path", "status": "NOT_RUN", "evidence": "LongPathsEnabled=0; actual create returned WinError 3"},
+    {"id": "windows-locked-file", "status": "PASS", "evidence": "test_windows_locked_target_blocks_commit_then_recovers"},
+    {"id": "corrupt-incomplete-journal", "status": "PASS", "evidence": "test_corrupt_or_incomplete_journal_blocks_replay_and_preserves_bytes"},
+    {"id": "controlled-write-error", "status": "PASS", "evidence": "test_controlled_write_error_leaves_valid_recoverable_journal"},
+    {"id": "copied-dev4-state-migration", "status": "PASS", "evidence": "reports/DEV5_MIGRATION_STATUS.json"},
+    {"id": "direct-external-write-enforcement", "status": "PARTIAL", "evidence": "Documented boundary: library observes and revalidates but cannot prevent writes by equal-privilege external processes."},
+    {"id": "publication", "status": "BLOCKED", "evidence": "Handoff explicitly forbids publication/final-release claim."}
+  ],
+  "commands": [
+    "py -3.14 -B scripts\\run_tests.py",
+    "py -3.14 -B scripts\\run_dev5_migration_acceptance.py --dev4-source <pristine-dev4> --output reports\\DEV5_MIGRATION_STATUS.json"
+  ],
+  "logs": {
+    "tests": {"path": "reports/DEV5_TEST_LOG.txt", "sha256": "26BB9AE60B497D46604AD5C64ED4D8D4D249F05FB49DE9922BBC73D50E3C6EA2"},
+    "migration": {"path": "reports/DEV5_MIGRATION_LOG.txt", "sha256": "D43D1E189080A3FEE6AEE1AFE8D02F0D3156FAB4855F1AC0CBBB673B7C630B24"}
+  }
+}

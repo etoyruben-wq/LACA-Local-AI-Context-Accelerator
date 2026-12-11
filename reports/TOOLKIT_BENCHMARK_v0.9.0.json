@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "result": {
+    "status": "PASS",
+    "search_status": "OK",
+    "result_count": 1,
+    "health": {
+      "status": "HEALTHY",
+      "integrity": "ok",
+      "record_count": 2,
+      "fts_enabled": true,
+      "schema_version": "1",
+      "vector": {
+        "status": "HEALTHY",
+        "model_id": "laca-deterministic-test-backend",
+        "model_hash": "f027838ef7cea8625baf5e2f9e0e3ee58b308034b473928cca26925600585b0e",
+        "dimension": 64,
+        "semantic_quality_validated": false,
+        "warning": "DETERMINISTIC_TEST_BACKEND_NOT_A_SEMANTIC_MODEL"
+      }
+    },
+    "vector_semantic_quality_validated": false
+  }
+}

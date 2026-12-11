@@ -1,0 +1,19 @@
+Розумію задачу. Контракт c-7f3a потребує реалізувати `decode_byte`
+у `src/uart_decoder.py` так, щоб він повертав `(v * 2) + 1` без float.
+
+Ось детермінований патч:
+
+<<<LACA_PATCH_BEGIN contract=c-7f3a>>>
+--- a/staging/contract-c-7f3a/src/uart_decoder.py
++++ b/staging/contract-c-7f3a/src/uart_decoder.py
+@@ -1,2 +1,2 @@
+ def decode_byte(v):
+-    return v
++    return (v * 2) + 1
+<<<LACA_PATCH_END>>>
+
+<<<LACA_NOTES_BEGIN>>>
+Changed: реалізовано детермінований інтегральний decode_byte.
+Verified: 0-float, 0-Div, результат для v=9 -> 19.
+Uncertain: чи треба `v` обмежити зверху (не бачу в acceptance[]).
+<<<LACA_NOTES_END>>>

@@ -1,0 +1,5 @@
+PASS_LACA_V1_0_DEV1_CANDIDATE_NOT_FINAL
+
+70 tests pass on Windows/Python 3.14 with ResourceWarning treated as an error. The full workspace demo passes. The deterministic reference-token benchmark measured 93.36% average savings across three repeated tasks with mandatory-context correctness guards preserved; this is not a provider/model billing-token measurement.
+
+The package is a development candidate only. Publication and a final 1.0 claim remain unapproved.

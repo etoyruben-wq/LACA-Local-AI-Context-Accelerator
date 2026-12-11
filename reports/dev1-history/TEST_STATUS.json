@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "version": "1.0.0.dev1",
+  "test_count": 70,
+  "returncode": 0,
+  "runner": "py -3.14 -B -W error::ResourceWarning -m unittest discover -s tests -v",
+  "platform_observed": "Windows / Python 3.14",
+  "validation": [
+    "59 inherited regression tests passed",
+    "11 workspace acceptance tests passed",
+    "ResourceWarning escalated to error",
+    "20-project isolation and ambiguity behavior passed",
+    "stale-base concurrent proposal rejection passed",
+    "simulated partial multi-file commit recovery passed",
+    "manual continuation-card conflict protection passed",
+    "full reproducible demo passed"
+  ],
+  "release_boundary": "Development candidate only; tests do not authorize final 1.0 publication."
+}

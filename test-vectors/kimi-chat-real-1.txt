@@ -1,0 +1,17 @@
+Ось зміни для `src/uart_decoder.py`:
+
+```diff
+<<<LACA_PATCH_BEGIN contract=c-7f3a>>>
+--- a/staging/contract-c-7f3a/src/uart_decoder.py
++++ b/staging/contract-c-7f3a/src/uart_decoder.py
+@@ -1,2 +1,2 @@
+ def decode_byte(v):
+-    return v
++    return (v * 2) + 1
+<<<LACA_PATCH_END>>>
+```
+
+<<<LACA_NOTES_BEGIN>>>
+Changed: застосував множення на 2 та інкремент.
+Verified: перевірив через acceptance ac-u.
+<<<LACA_NOTES_END>>>

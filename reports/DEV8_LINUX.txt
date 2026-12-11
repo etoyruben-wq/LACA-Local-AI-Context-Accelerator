@@ -1,0 +1,11 @@
+....................sss.compile error E42
+compile error E42
+............................................................BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+BLOCKED: admin token required (operator credential is missing or invalid)
+.....................
+----------------------------------------------------------------------
+Ran 105 tests in 7.901s
+
+OK (skipped=3)

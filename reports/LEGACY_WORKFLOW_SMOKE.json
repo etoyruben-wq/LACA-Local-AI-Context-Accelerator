@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scenario": "temporary project: scan, modify README.md, continue",
+  "scan_returncode": 0,
+  "continue_returncode": 0,
+  "resume_packet_detected_stale_state": true,
+  "resume_packet_included_changed_file_anchor": true,
+  "checkpoint_refreshed_after_successful_continue": true
+}

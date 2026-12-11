@@ -1,0 +1,5 @@
+LACA 1.0.0.dev5 development candidate
+Overall acceptance: PARTIAL (92 Windows tests PASS; long-path scenario NOT_RUN because LongPathsEnabled=0)
+Migration from an actual copied dev4 state: PASS
+Publication/final-release approval: BLOCKED by scope; not requested and not claimed
+See DEV5_ACCEPTANCE_STATUS.json, TEST_STATUS.json, REQUIREMENT_MAP.md, and AI/RECOVERY_DEV5_UA.md.

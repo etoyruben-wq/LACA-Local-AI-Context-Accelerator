@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scenario": "actual copied dev4 workspace state opened and advanced by dev5",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "dev4_source": "D:\\CodexTemp\\laca_dev5_codex_windows_r1\\migration_pristine\\LACA-1.0.0-dev4",
+  "dev5_source": "D:\\CodexTemp\\laca_dev5_codex_windows_r1\\source_tree\\LACA-1.0.0-dev4",
+  "checks": {
+    "dev4_process_exit_code": 0,
+    "copied_state_opened": true,
+    "legacy_output_fingerprint_status": "UNKNOWN",
+    "fresh_observed_run_status": "PASS",
+    "legacy_stale_after_fresh_run": [],
+    "new_transaction_status": "COMMITTED",
+    "unchanged_file_preserved": true,
+    "reverse_graph_edges": []
+  },
+  "limits": [
+    "Migration is non-destructive; legacy output-less records remain UNKNOWN until an observed dev5 run."
+  ]
+}

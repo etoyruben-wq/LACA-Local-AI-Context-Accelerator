@@ -1,0 +1,19 @@
+# ssd-contract-v1
+contract:
+  id: "auto"
+  schema_version: "ssd-1"
+  proposer_agent: "local-cli-agent"
+  task: "decode UART frame and emit to buffer"
+  scope:
+    in: ["src/foo.py"]
+    out: ["CANON/", "tests/"]
+    max_files_touched: 3
+    max_lines_changed: 250
+  acceptance:
+    - { id: "a1", kind: "command", cmd: ["python", "-m", "unittest", "discover", "-s", "tests"], expect: {exit_code: 0, timeout_ms: 60000} }
+    - { id: "a2", kind: "check", check: "hash_unchanged", paths: ["CANON/", "tests/"], against: "scope.baseline" }
+    - { id: "a3", kind: "check", check: "modified_files_subset_of", subset: "scope.in" }
+  on_fail: "revert_and_block"
+  idempotency_key: "foo-v1"
+  ttl_ms: 1800000
+  profile: "python_test"
