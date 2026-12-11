@@ -1,6 +1,6 @@
 # LACA — Local AI Context Accelerator
 
-**Version:** 0.9.0 (Evidence Retrieval & Advanced Toolkit)  
+**Version:** 1.0.0-dev10 (Dynamic Perimeter)
 **Status:** Active Development  
 **License:** PolyForm Noncommercial License 1.0.0
 
@@ -19,7 +19,16 @@ LACA is a project memory harness that helps AI agents understand and work with c
 - **Analyzes metrics** → Code complexity, LOC, dependencies
 - **Validates state** → Project Guard v2, conflict detection, deduplication
 
-## 🆕 What's New in v0.9.0
+## 🆕 What's New in v1.0.0-dev10
+
+- **Dynamic context TTL** — `ssd-context-v1` expires stale context and rejects stale agent operations.
+- **Strict execution state** — `ssd signal-done` rejects contracts outside `EXECUTING`; `ssd abort` remains available for recovery states.
+- **Real chat patch vectors** — Markdown fences, Windows paths, spacing, and deterministic patch parse errors are covered.
+- **Cross-platform LF parity** — Canonical context bytes use ASCII-safe sorted LF content.
+- **Micro-skill TTL** — Skills age into `STALE` after 30 days and reactivate after 3 sessions.
+- Download the complete development build: [LACA-1.0.0-dev10.zip](LACA-1.0.0-dev10.zip)
+
+## Previous release: v0.9.0
 
 ### Local Evidence Retrieval System
 - **SQLite Evidence Store** — Local, deterministic knowledge base

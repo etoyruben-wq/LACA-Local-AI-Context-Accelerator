@@ -1,5 +1,24 @@
 # LACA Release History
 
+## v1.0.0-dev10 — Dynamic Perimeter
+**Status:** Development Release
+**Date:** 2026-12-11
+
+### Highlights
+- Context TTL with stale-context enforcement for SSD agent operations
+- Strict contract-state validation
+- Real chat-mode patch vectors and Windows path normalization
+- Canonical LF parity across platforms
+- Micro-skill TTL and automatic stale filtering
+
+### Download
+- [LACA-1.0.0-dev10.zip](LACA-1.0.0-dev10.zip)
+- SHA256: `3b41f7c36d13e7f1ec4ecd6a618ebc586e0daaefb7c1f65b0277bcfd58701e48`
+
+See [the DEV10 release notes](RELEASE_NOTES_v1.0.0-dev10.md) for the package summary.
+
+---
+
 ## v0.9.0 — Evidence Retrieval & Advanced Toolkit
 **Status:** Current Release  
 **Date:** 2026-07-25
